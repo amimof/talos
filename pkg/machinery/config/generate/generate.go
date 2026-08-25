@@ -100,6 +100,7 @@ func NewInput(clustername, endpoint, kubernetesVersion string, opts ...Option) (
 	input.PodNet = []string{podNet}
 	input.ServiceNet = []string{serviceNet}
 	input.ControlPlaneEndpoint = endpoint
+	input.Options.EndpointList = []string{endpoint}
 
 	if input.KubernetesVersion == "" {
 		return nil, errors.New("kubernetes version must be specified")
